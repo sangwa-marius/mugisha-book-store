@@ -1,7 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const malog = require("./malog/index")
+const malog = require("malogg")
 require('dotenv').config();
 
 
