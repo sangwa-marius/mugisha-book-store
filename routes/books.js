@@ -11,6 +11,7 @@ router.get('/', async (req, res) => {
       count: books.length,
       data: books
     });
+    
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -35,6 +36,7 @@ router.get('/:id', async (req, res) => {
       success: true,
       data: book
     });
+
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -67,6 +69,7 @@ router.post('/', async (req, res) => {
       data: book,
       message: 'Book added successfully'
     });
+
   } catch (error) {
     res.status(400).json({
       success: false,
@@ -101,6 +104,7 @@ router.put('/:id', async (req, res) => {
       data: book,
       message: 'Book updated successfully'
     });
+
   } catch (error) {
     res.status(400).json({
       success: false,
@@ -126,6 +130,7 @@ router.delete('/:id', async (req, res) => {
       data: {},
       message: 'Book deleted successfully'
     });
+
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -158,6 +163,7 @@ router.get('/search/query', async (req, res) => {
       count: books.length,
       data: books
     });
+
   } catch (error) {
     res.status(500).json({
       success: false,
