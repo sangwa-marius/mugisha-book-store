@@ -1,14 +1,14 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const morgan =  require('morgan')
+const malog = require("./malog/index")
 require('dotenv').config();
 
 
 const app = express();
 
 // Middleware
-app.use(morgan('dev'))
+app.use(malog)
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors());
@@ -21,7 +21,7 @@ mongoose.connect(mongoUri, {
   useUnifiedTopology: true
 })
 .then(() => {
-  console.log('MongoDB connected successfully');
+  console.log(' MongoDB connected successfully');
 })
 .catch((err) => {
   console.error('MongoDB connection error:', err.message);
@@ -70,8 +70,8 @@ app.use((req, res) => {
 // Start server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`\n🚀 Server running on http://localhost:${PORT}`);
-  console.log(`📚 Mugisha's Bookstore API is live!\n`);
+  console.log(`\n Server running on http://localhost:${PORT}`);
+  console.log(` Mugisha's Bookstore API is live!`);
 });
 
 module.exports = app;
