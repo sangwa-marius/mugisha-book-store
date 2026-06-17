@@ -14,16 +14,19 @@ const bookSchema = new mongoose.Schema(
       trim: true,
       maxlength: [50, 'Author name cannot be more than 50 characters']
     },
+
     price: {
       type: Number,
       required: [true, 'Please provide a price'],
       min: [0, 'Price cannot be negative']
     },
+
     createdAt: {
       type: Date,
       default: Date.now
     }
   },
+  
   { timestamps: true }
 );
 
